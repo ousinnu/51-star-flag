@@ -1,11 +1,10 @@
-"""Dimensioned A4 plates. SVG needs only Python, PDF embeds Noto Sans SC subsets."""
+"""Proportional drawings of the 51-star U.S. flag. PDF output uses ReportLab."""
 import argparse
 from pathlib import Path
 from math import pi, sin, cos, sqrt, hypot, atan2
 from html import escape
-from io import BytesIO
-from geometry import (U,V,W,H,S,P,Q,R,RED,BLUE,WHITE,STARS,LAYOUT,
-                      PER_MM,star,num,points)
+from geometry import (U,V,W,H,S,R,RED,BLUE,WHITE,STARS,LAYOUT,
+                      star,num,points)
 
 OUT = Path(__file__).resolve().parents[1]/'drawings'
 INK='#152B49'
@@ -17,17 +16,14 @@ TINT='#F1F6FA'
 WARM='#B32134'
 PAPER='#FFFFFF'
 XMAX,YMAX=1188,840
-IDENT='51-STAR FLAG'
-SCALE=4/PER_MM
+IDENT='51-STAR U.S. FLAG'
+SCALE=520/H
 
 class Board:
-    def __init__(self,lang):
-        self.en=lang=='en'
+    def __init__(self):
         self.ops=[]
         self.labels=[]
         self.rect(0,0,XMAX,YMAX,PAPER)
-    def tr(self,zh,en):
-        return en if self.en else zh
     def line(self,x1,y1,x2,y2,color=MID,w=1.2,dash=''):
         self.ops.append(('L',(x1,y1,x2,y2,color,w,dash)))
     def rect(self,x,y,w,h,fill,stroke=None,sw=1):
@@ -59,22 +55,25 @@ class Board:
         self.line(x,y0,x,y1,DIM)
         self.arrow(x,y0,pi/2)
         self.arrow(x,y1,-pi/2)
-        self.text(x+(-10 if d>0 else 21),(y0+y1)/2,caption,size,DIM,600,'middle',-90)
-    def header(self,n,zh,en,subtitle_zh,subtitle_en):
+        if len(caption)==1:
+            self.text(x-15,(y0+y1)/2+4,caption,size,DIM,600,'middle')
+        else:
+            self.text(x+(-10 if d>0 else 21),(y0+y1)/2,caption,size,DIM,600,'middle',-90)
+    def header(self,n,title,subtitle):
         self.text(44,60,f'0{n}',37,WARM,700)
-        self.text(110,59,self.tr(zh,en),31,INK,700,limit=780)
-        self.text(110,91,self.tr(subtitle_zh,subtitle_en),16,MID,limit=905)
+        self.text(110,59,title,31,INK,700,limit=780)
+        self.text(110,91,subtitle,16,MID,limit=905)
         self.text(1143,48,IDENT,16,INK,700,'end')
         self.text(1143,76,f'0{n}  /  03',15,MID,400,'end')
         self.line(45,109,1143,109,INK,1.4)
-    def footer(self,zh,en):
+    def footer(self,note):
         self.line(45,779,1143,779,FAINT)
-        self.text(45,812,self.tr(zh,en),14,MID,limit=884)
+        self.text(45,812,note,14,MID,limit=884)
         self.text(1143,812,'ousinnu   /   6 · 5 · 6',14,INK,600,'end')
     def svg(self,path):
-        data=['<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 1188 840" role="img" aria-labelledby="title">',
+        data=['<svg xmlns="http://www.w3.org/2000/svg" width="1188" height="840" viewBox="0 0 1188 840" role="img" aria-labelledby="title">',
               f'<title id="title">{escape(self.labels[1])}</title>',
-              '<g stroke-linejoin="round" font-family="Noto Sans SC, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, Arial, sans-serif">']
+              '<g stroke-linejoin="round" font-family="Helvetica, Arial, sans-serif">']
         for tag,a in self.ops:
             if tag=='L':
                 x,y,X,Y,col,w,dash=a
@@ -114,7 +113,7 @@ class Board:
                 if dash: c.setDash()
             elif tag=='T':
                 x,y,t,z,col,weight,anchor,angle,limit=a
-                face=f'NotoSC{weight}'
+                face='Helvetica-Bold' if weight>=600 else 'Helvetica'
                 length=stringWidth(t,face,z)
                 if limit and length>limit+1:
                     raise ValueError(f'Line width {length} > {limit} for {t!r}')
@@ -145,9 +144,8 @@ class Board:
         c.showPage()
 
 def proportions(b):
-    b.header(1,'旗面比例','Flag proportions',
-             '十三道条纹等宽，首尾为红色。蓝色星区的下边与第七道条纹的下边对齐。',
-             'Thirteen equal stripes start and end in red. The canton extends to the lower edge of stripe seven.')
+    b.header(1,'Flag proportions',
+             'Let H be the flag height. The blue field (canton) spans the top seven of the 13 equal stripes.')
     x,y,k=100,188,SCALE
     b.rect(x,y,W*k,H*k,WHITE)
     for n in range(0,13,2):b.rect(x,y+n*S*k,W*k,S*k,RED)
@@ -155,27 +153,23 @@ def proportions(b):
     for _,_,xx,yy in STARS:
         b.poly(star(x+xx*k,y+yy*k,R*k),WHITE)
     b.rect(x,y,W*k,H*k,None,'#8398AF',.72)
-    b.dimx(x,x+U*k,153,y,'U = 2W / 5 = 98.8 mm')
-    b.dimx(x,x+W*k,732,y+H*k,'W = 19H / 10 = 247 mm')
-    b.dimy(58,y,y+V*k,x,'V = 7S = 70 mm')
-    b.dimy(1128,y,y+H*k,x+W*k,'H = 13S = 130 mm')
+    b.dimx(x,x+U*k,153,y,'U = 2W / 5 = 19H / 25')
+    b.dimx(x,x+W*k,732,y+H*k,'W = 19H / 10')
+    b.dimy(58,y,y+V*k,x,'V = 7S = 7H / 13')
+    b.dimy(1128,y,y+H*k,x+W*k,'H = 13S')
     for dy in (0,40): b.line(1089,y+dy,1113,y+dy,MID)
     b.line(1105,188,1105,228,DIM)
     b.arrow(1105,188,pi/2,7)
     b.arrow(1105,228,-pi/2,7)
     b.line(1105,189,1082,149,DIM)
     b.line(1082,149,1062,149,DIM)
-    b.text(1050,154,'S = H / 13 = 10 mm',16,DIM,600,'end')
-    b.footer('A4 纸按实际大小打印，本页旗面为 247 × 130 mm。后两页为放大示意，以标注尺寸为准。',
-             'Print at 100% on A4 for a 247 × 130 mm flag. Sheets 2 and 3 show enlarged details.')
-    b.text(667,145,b.tr('校准尺  20 mm','Scale check  20 mm'),14,MID,400,'middle')
-    b.line(627,153,707,153,INK,1.8)
-    for X in (627,667,707): b.line(X,148,X,158,INK,1.8)
+    b.text(1050,154,'S = H / 13',16,DIM,600,'end')
+    b.footer('Flag and canton proportions follow Executive Order 10834. Sheet 2 shows the proposed 51-star layout.')
+    b.text(609,153,'Star diameter K = 0.0616H',16,DIM,600)
 
 def layout(b):
-    b.header(2,'星心定位图','Star positions',
-             '从星区左上角量起。横向分为 10 等份，纵向分为 12 等份。红点表示星心。',
-             'Divide the canton into 10 equal intervals across and 12 down. The red dots mark star centers.')
+    b.header(2,'Star placement on a 10 × 12 grid',
+             'The flag height is H. The canton is U wide and V high. Red dots mark the centers of the stars.')
     x,y=85,183
     u,v=711.36,504
     p,q=u/10,v/12
@@ -204,33 +198,31 @@ def layout(b):
         hi=x+(3.4+3*g)*p
         b.line(lo,728,hi,728,MID,1.2)
         for xx in (lo,hi):b.line(xx,722,xx,728,MID,1.2)
-        b.text((lo+hi)/2,753,b.tr('17 颗','17 stars'),15,INK,600,'middle')
+        b.text((lo+hi)/2,753,'17 stars',15,INK,600,'middle')
     a=846
     def s(y,text,size=16,col=INK,wt=400):
         b.text(a,y,text,size,col,wt,limit=300)
-    s(161,b.tr('坐标与步长','Coordinates and pitch'),21,INK,700)
-    s(194,b.tr('原点在左上，向右为 x，向下为 y。','Top left origin. x right, y down.'),15,MID)
-    s(232,'x = i p,    y = j q',20,INK,600)
-    s(269,'p = U / 10 = 9.88 mm',17)
-    s(299,'q = V / 12 = 35 / 6 mm',17)
+    s(161,'Grid spacing',21,INK,700)
+    s(194,'Measure right and down from the top left.',15,MID)
+    s(232,'p = U / 10 = 19H / 250',18,INK,600)
+    s(264,'q = V / 12 = 7H / 156',18,INK,600)
+    s(302,'x = i p,     y = j q',18)
     b.line(a,327,1143,327,FAINT)
-    s(365,b.tr('六星列','Six stars'),20,INK,700)
+    s(365,'Six-star columns',20,INK,700)
     s(400,'i = 1, 3, 4, 6, 7, 9',17)
     s(429,'j = 1, 3, 5, 7, 9, 11',17)
-    s(487,b.tr('五星列','Five stars'),20,INK,700)
+    s(487,'Five-star columns',20,INK,700)
     s(522,'i = 2, 5, 8',17)
     s(551,'j = 2, 4, 6, 8, 10',17)
     b.line(a,582,1143,582,FAINT)
-    s(623,b.tr('对称中心','Center of symmetry'),20,INK,700)
-    s(659,'(5p, 6q) = (49.4, 35) mm',17)
+    s(623,'Center of the grid',20,INK,700)
+    s(659,'(5p, 6q) = (U / 2, V / 2)',17)
     s(710,'3 × (6 + 5 + 6) = 51',23,WARM,700)
-    b.footer('两条虚线分别是星心分布的水平与竖直对称轴。全部五角星均有一角朝上。',
-             'The dashed axes reflect the centers horizontally and vertically. Every star points up.')
+    b.footer('The star centers mirror each other across both dashed lines. All 51 stars point up.')
 
 def construction(b):
-    b.header(3,'正五角星的尺规作图','Constructing a regular star',
-             '令 O 为星心，外接圆半径 R 取单道条纹宽度 S 的 3/7。三幅图沿用相同的外接圆。',
-             'Place the compass at a star center O. Each diagram uses the same radius R, three sevenths of stripe width S.')
+    b.header(3,'How to draw a five-pointed star',
+             'Draw a circle centered at O. Its diameter K is 0.0616 times the flag height H. Use the same radius R for every star.')
     cy=303
     rad=128
     xx=[210,593,976]
@@ -270,81 +262,51 @@ def construction(b):
     b.text(x+27,cy-13,'r',16,WHITE,600,'middle')
     b.text(x,cy-141,'A',17,INK,600,'middle')
     items=[
-       ('定弦长','Find the chord',
-        ['取向上的顶点 A 和最右点 T。取 OT 的中点 M，','以 M 为圆心、MA 为半径画弧，交水平直径于','O 左侧的 P 点。弦长取 AP。'],
-        ['Mark the top A and rightmost point T.','Bisect OT at M. Draw an arc centered at M','with radius MA. It meets the diameter at P','to the left of O. Set the compass to AP.']),
-       ('取五个顶点','Mark the five tips',
-        ['圆规开度保持为 AP。从 A 顺时针沿圆周','依次标出 B、C、D、E 四点。隔点相连，','顺序为 A、C、E、B、D、A。'],
-        ['Starting at A, step the chord AP around','the circle to mark B, C, D and E. Join','every other point in the order A, C, E, B,','D, A to form a pentagram.']),
-       ('描出实心星','Trace a solid star',
-        ['沿五个外顶点与五个内交点交替描边，','闭合后连同中心五边形一起填白。','图中以深色示意，星尖竖直向上。'],
+       ('Find the chord',
+        ['Mark the top point A and rightmost point T.','Bisect OT at M. Draw an arc centered at M','with radius MA. It meets the diameter at P','to the left of O. Set the compass to AP.']),
+       ('Mark the five tips',
+        ['Starting at A, step the chord AP around','the circle to mark B, C, D, and E. Join','every other point in the order A, C, E, B,','D, A to form a pentagram.']),
+       ('Trace a solid star',
         ['Trace the outline through all five tips and','five inner corners. Fill the entire shape','white, including its center. The dark fill','here makes the outline easier to read.'])]
-    for ix,(zh,en,zh_lines,en_lines) in enumerate(items):
+    for ix,(title,lines) in enumerate(items):
         left=45+ix*382
         b.text(left,485,str(ix+1),22,WARM,700)
-        b.text(left+28,485,b.tr(zh,en),20,INK,700)
-        for k,line in enumerate(b.tr(zh_lines,en_lines)):
+        b.text(left+28,485,title,20,INK,700)
+        for k,line in enumerate(lines):
             b.text(left,520+25*k,line,15,MID,limit=345)
     b.line(45,633,1143,633,FAINT)
-    b.text(45,674,'R = 3S / 7 = 30 / 7 mm',19,INK,600)
+    b.text(45,674,'R = K / 2 = 0.0308H',19,INK,600)
     b.text(427,674,'r = R (3 − √5) / 2',19,INK,600)
     b.text(809,674,'θ = k × 36°,   k = 0, …, 9',19,INK,600)
-    b.text(45,716,b.tr('从正上方起顺时针取点。k 为偶数时 ρ = R，为奇数时 ρ = r。','Work clockwise from the top. For even k use ρ = R. For odd k use ρ = r.'),16,MID,limit=709)
-    b.text(45,752,b.tr('轮廓点','Vertex')+'    (x + ρ sin θ,  y − ρ cos θ)',19,INK,600)
-    b.footer('外接圆半径根据原图拟合。圆规开度 AP 等于正五边形边长，五个外顶点相隔 72°。','The radius is fitted to the design. AP gives the side of the regular pentagon. Its five tips are 72° apart.')
+    b.text(45,716,'Work clockwise from the top. For even k use ρ = R. For odd k use ρ = r.',16,MID,limit=709)
+    b.text(45,752,'Vertex'+'    (x + ρ sin θ,  y − ρ cos θ)',19,INK,600)
+    b.footer('The chord AP is one side of a regular pentagon. Adjacent tips of the star are 72° apart.')
 
-def register_fonts(filename,text):
-    from fontTools.ttLib import TTFont as OpenType
-    from fontTools import subset
-    from fontTools.varLib.instancer import instantiateVariableFont
-    from reportlab.pdfbase.ttfonts import TTFont
-    from reportlab.pdfbase.pdfmetrics import registerFont
-    font=OpenType(filename,recalcTimestamp=False)
-    wanted=set(text)
-    missing=wanted-{chr(k) for k in font.getBestCmap()}
-    if missing:raise ValueError('Font lacks characters '+repr(missing))
-    part=subset.Subsetter()
-    part.populate(text=''.join(sorted(wanted)))
-    part.subset(font)
-    for weight in (400,600,700):
-        scaled=instantiateVariableFont(font,{'wght':weight},inplace=False)
-        name='NotoSC'+str(weight)
-        names=scaled['name']
-        for record in names.names:
-            if record.nameID in (1,4,6):
-                record.string=name.encode(record.getEncoding())
-        f=BytesIO()
-        scaled.save(f)
-        f.seek(0)
-        registerFont(TTFont(name,f))
-
-def plates(font):
+def plates(with_pdf):
     OUT.mkdir(exist_ok=True)
     boards=[]
-    for lang in ('zh','en'):
-        for index,draw in enumerate((proportions,layout,construction),1):
-            b=Board(lang)
-            draw(b)
-            b.svg(OUT/f'0{index}-{draw.__name__}.{lang}.svg')
-            boards.append(b)
-    if not font:
+    for index,draw in enumerate((proportions,layout,construction),1):
+        b=Board()
+        draw(b)
+        b.svg(OUT/f'0{index}-{draw.__name__}.en.svg')
+        boards.append(b)
+    if not with_pdf:
         return
     from reportlab.pdfgen.canvas import Canvas
     from reportlab.lib.pagesizes import A4,landscape
-    register_fonts(font,' '.join(t for b in boards for t in b.labels))
-    for index,lang in enumerate(('zh','en')):
-        c=Canvas(str(OUT/f'construction.{lang}.pdf'),pagesize=landscape(A4),
-                 pageCompression=1,invariant=1,initialFontName='NotoSC400')
-        c.setTitle('51 星美国旗 | 比例与尺规作图' if lang=='zh' else '51-star U.S. flag | Construction sheets')
-        c.setAuthor('ousinnu')
-        c.setCreator('51-star-flag')
-        for b in boards[index*3:index*3+3]:
-            c.bookmarkPage(b.labels[0])
-            c.addOutlineEntry(b.labels[1],b.labels[0])
-            b.pdf(c)
-        c.save()
+    c=Canvas(str(OUT/'construction.en.pdf'),pagesize=landscape(A4),
+             pageCompression=1,invariant=1)
+    c.setTitle('51-Star American Flag | Proportions and Star Placement')
+    c.setAuthor('ousinnu')
+    c.setSubject('The 6-5-6 star pattern for a proposed 51-star U.S. flag')
+    c.setCreator('51-star-flag')
+    for b in boards:
+        c.bookmarkPage(b.labels[0])
+        c.addOutlineEntry(b.labels[1],b.labels[0])
+        b.pdf(c)
+    c.save()
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--pdf-font',type=Path,help='Also generate PDFs from a Noto Sans SC variable TTF.')
-    plates(parser.parse_args().pdf_font)
+    parser.add_argument('--pdf',action='store_true',help='Also create the three-page PDF.')
+    plates(parser.parse_args().pdf)

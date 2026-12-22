@@ -1,14 +1,16 @@
 """Exact grid for three copies of the same 6-5-6 block. No image input."""
 from math import pi, sin, cos, sqrt
 
-# 1,050 units per mm in the 247 x 130 mm example. All lengths below
-# except the inner radius and trigonometric results are integers.
+# Keep the original coordinate system so all 51 centers remain exact integers.
+# For the 247 x 130 mm example there are 1,050 units per millimeter.
 S = 10500
 H = 13*S
 W = 19*H//10
 U, V = 2*W//5, 7*S
 P, Q = U//10, V//12
-R = 3*S//7
+# Executive Order 10834, dimension K. Star diameter is 0.0616 of the hoist.
+K = 77*H/1250
+R = K/2
 INNER = R*(3-sqrt(5))/2
 PER_MM = 1050
 RED, BLUE, WHITE = '#B32134', '#3B3B6D', '#FFFFFF'

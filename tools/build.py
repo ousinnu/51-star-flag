@@ -5,13 +5,13 @@ from fractions import Fraction
 import json
 from math import ceil
 from pathlib import Path
-from geometry import (S,H,W,U,V,P,Q,R,INNER,PER_MM,RED,BLUE,WHITE,LAYOUT,
+from geometry import (S,H,W,U,V,P,Q,K,R,INNER,PER_MM,RED,BLUE,WHITE,LAYOUT,
                       STARS,star,num,points)
 
 ROOT = Path(__file__).resolve().parents[1]
 ART = ROOT/'artwork'
 DATA = ROOT/'data'
-TITLE = '51-star U.S. flag proposal'
+TITLE = '51-Star American Flag Design | The 6-5-6 Pattern'
 INK = 'http://www.inkscape.org/namespaces/inkscape'
 
 def write(path,lines):
@@ -30,7 +30,7 @@ def svg(kind):
     compact = kind=='flag-compact'
     outline = kind=='flag-outline'
     title = {'canton':'Blue canton with 51 stars','stars':'51 white stars on a transparent field',
-             'flag-outline':'51-star U.S. flag outline'}.get(kind,TITLE)
+             'flag-outline':'51-Star American Flag Outline'}.get(kind,TITLE)
     extra = f' xmlns:inkscape="{INK}"' if layered else ''
     if compact:
         extra+=' xmlns:xlink="http://www.w3.org/1999/xlink"'
@@ -97,20 +97,28 @@ def spec():
             writer.writeheader()
             writer.writerows(entries)
     payload={
-      'title':TITLE,'status':'independent proposal','revision':1,
+      'title':TITLE,'status':'independent proposal','revision':2,
+      'reference':{'source':'Executive Order 10834, attachment',
+                   'url':'https://uscode.house.gov/us/usc/t4/s1/',
+                   'scope':'Flag aspect ratio, stripe height, canton dimensions and star diameter',
+                   'proposal':'51 star centers in three identical groups of 6, 5 and 6'},
+      'proportions':{'flag_width':'19*H/10','stripe_height':'H/13','canton_width':'2*W/5',
+                     'canton_height':'7*H/13','diameter':'77*H/1250',
+                     'horizontal_step':'U/10','vertical_step':'V/12',
+                     'normalized_centers':['i/10','j/12']},
       'coordinates':{'origin':'top left of the flag and canton','x':'right','y':'down',
                      'base_unit':'1/136500 of flag height','example_units_per_mm':PER_MM,
                      'mm_fields':'247 x 130 mm example, rounded to 9 decimal places',
                      'star_id_order':'columns from left to right, top to bottom within a column',
-                     'dxf':'canton lower-left origin, x right, y up, millimetres'},
+                     'dxf':'canton lower-left origin, x right, y up, millimeters'},
       'flag':{'width':W,'height':H,'stripes':13,'stripe_height':S,'red_stripes':[1,3,5,7,9,11,13]},
       'canton':{'width':U,'height':V,'columns':LAYOUT,'p':P,'q':Q,'grid_divisions':[10,12],
                 'six_star_columns':[1,3,4,6,7,9],'five_star_columns':[2,5,8],
                 'axes':{'x':U//2,'y':V//2},'count':len(rows)},
-      'star':{'outer_radius':R,'outer_exact':'3*S/7','inner_radius':round(INNER,12),
+      'star':{'diameter':K,'outer_radius':R,'outer_exact':'77*H/2500','inner_radius':round(INNER,12),
               'inner_exact':'R*(3-sqrt(5))/2','k':'0..9 clockwise from the top',
               'rho':'R if k is even, r otherwise','vertex':'(x+rho*sin(k*pi/5), y-rho*cos(k*pi/5))',
-              'fit':'Outer radius chosen to match the supplied raster. All stars are identical.'},
+              'orientation':'One point straight up. Every star has the same size.'},
       'sRGB':{'red':RED,'blue':BLUE,'white':WHITE},
       'centers':[{'id':a['id'],'block':a['block'],'i':a['i'],'j':a['j'],'x':a['x'],'y':a['y']} for a in rows]
     }

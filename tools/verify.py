@@ -12,7 +12,7 @@ from xml.etree import ElementTree as ET
 ROOT=Path(__file__).resolve().parents[1]
 ART=ROOT/'artwork'
 DATA=ROOT/'data'
-W,H,U,V,S,R=259350,136500,103740,73500,10500,4500
+W,H,U,V,S,R=259350,136500,103740,73500,10500,4204.2
 P,Q=10374,6125
 EPS=1e-7
 
@@ -38,7 +38,10 @@ def check():
     c=spec['canton']
     assert [c[key] for key in ['width','height','p','q','count']]==[U,V,P,Q,51]
     assert c['columns']==[6,5,6]*3
-    assert W*10==19*H and U*5==W*2 and V==7*S and 13*S==H and R*7==3*S
+    assert W*10==19*H and U*5==W*2 and V==7*S and 13*S==H
+    assert Fraction(str(spec['star']['diameter']))/H == Fraction(77,1250)
+    assert Fraction(str(R))*2/H == Fraction(77,1250)
+    assert spec['star']['outer_exact']=='77*H/2500'
     assert U==10*P and V==12*Q
     rows=table('centers.csv')
     verts=table('vertices.csv')
@@ -114,20 +117,29 @@ def check():
             elif code=='20':polylines[-1].append((xx,float(value)))
     assert len(polylines)==52 and len(polylines[0])==4
     for path,ref in zip(polylines[1:],polygons):coords(path,[(x/1050,(V-y)/1050) for x,y in ref],1e-9)
-    for lang in ('en','zh'):
-        plates=list((ROOT/'drawings').glob(f'*.{lang}.svg'))
-        assert len(plates)==3
-        for plate in plates:
-            svg=ET.parse(plate).getroot()
-            assert svg.get('viewBox')=='0 0 1188 840'
-            if '02-layout' in plate.name:
-                assert len(svg.findall('.//{*}circle[@fill="#B32134"]'))==51
+    plates=sorted((ROOT/'drawings').glob('*.svg'))
+    assert len(plates)==3
+    for plate in plates:
+        svg=ET.parse(plate).getroot()
+        assert svg.get('viewBox')=='0 0 1188 840'
+        labels=[t.text for t in svg.findall('.//{*}text')]
+        assert all(not re.search(r'(?<![a-z])mm\b',t,re.I) for t in labels),plate
+        if '02-layout' in plate.name:
+            centers=svg.findall('.//{*}circle[@fill="#B32134"]')
+            observed=[(float(e.get('cx')),float(e.get('cy'))) for e in centers]
+            expected=[(85+711.36*int(row['x'])/U,183+504*int(row['y'])/V) for row in rows]
+            coords(observed,expected)
+            assert 'p = U / 10 = 19H / 250' in labels and 'q = V / 12 = 7H / 156' in labels
+            stars=svg.findall('.//{*}polygon[@fill="#FFFFFF"]')
+            assert len(stars)==len(expected)
+            for shape,(x,y) in zip(stars,expected):
+                assert abs(y-poly(shape)[0][1]-R*504/V)<EPS
     for md in ROOT.rglob('*.md'):
         if set(md.parts)&{'.git','.venv'}:continue
         for link in re.findall(r'\]\(([^)]+)\)',md.read_text(encoding='utf-8')):
             if not link.startswith(('https://','http://','#')):
                 assert (md.parent/link.split('#')[0]).is_file(),link
-    print('OK: 51 centers, two symmetry axes, 510 vertices, 13 stripes, SVG, EPS, DXF, drawing grids and local links.')
+    print('OK: 51 centers, two symmetry axes, 510 vertices, 13 stripes, 0.0616H star diameter, SVG, EPS, DXF, drawing grids and local links.')
 
 if __name__=='__main__':
     check()

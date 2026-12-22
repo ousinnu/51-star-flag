@@ -1,7 +1,26 @@
 {
-  "title": "51-star U.S. flag proposal",
+  "title": "51-Star American Flag Design | The 6-5-6 Pattern",
   "status": "independent proposal",
-  "revision": 1,
+  "revision": 2,
+  "reference": {
+    "source": "Executive Order 10834, attachment",
+    "url": "https://uscode.house.gov/us/usc/t4/s1/",
+    "scope": "Flag aspect ratio, stripe height, canton dimensions and star diameter",
+    "proposal": "51 star centers in three identical groups of 6, 5 and 6"
+  },
+  "proportions": {
+    "flag_width": "19*H/10",
+    "stripe_height": "H/13",
+    "canton_width": "2*W/5",
+    "canton_height": "7*H/13",
+    "diameter": "77*H/1250",
+    "horizontal_step": "U/10",
+    "vertical_step": "V/12",
+    "normalized_centers": [
+      "i/10",
+      "j/12"
+    ]
+  },
   "coordinates": {
     "origin": "top left of the flag and canton",
     "x": "right",
@@ -10,7 +29,7 @@
     "example_units_per_mm": 1050,
     "mm_fields": "247 x 130 mm example, rounded to 9 decimal places",
     "star_id_order": "columns from left to right, top to bottom within a column",
-    "dxf": "canton lower-left origin, x right, y up, millimetres"
+    "dxf": "canton lower-left origin, x right, y up, millimeters"
   },
   "flag": {
     "width": 259350,
@@ -67,14 +86,15 @@
     "count": 51
   },
   "star": {
-    "outer_radius": 4500,
-    "outer_exact": "3*S/7",
-    "inner_radius": 1718.847050625473,
+    "diameter": 8408.4,
+    "outer_radius": 4204.2,
+    "outer_exact": "77*H/2500",
+    "inner_radius": 1605.861504497692,
     "inner_exact": "R*(3-sqrt(5))/2",
     "k": "0..9 clockwise from the top",
     "rho": "R if k is even, r otherwise",
     "vertex": "(x+rho*sin(k*pi/5), y-rho*cos(k*pi/5))",
-    "fit": "Outer radius chosen to match the supplied raster. All stars are identical."
+    "orientation": "One point straight up. Every star has the same size."
   },
   "sRGB": {
     "red": "#B32134",

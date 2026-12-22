@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 1188 840" role="img" aria-labelledby="title">
-<title id="title">Constructing a regular star</title>
-<g stroke-linejoin="round" font-family="Noto Sans SC, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1188" height="840" viewBox="0 0 1188 840" role="img" aria-labelledby="title">
+<title id="title">How to draw a five-pointed star</title>
+<g stroke-linejoin="round" font-family="Helvetica, Arial, sans-serif">
 <rect x="0" y="0" width="1188" height="840" fill="#FFFFFF" stroke="none" stroke-width="1"/>
 <text x="44" y="60" font-size="37" font-weight="700" fill="#B32134" text-anchor="start">03</text>
-<text x="110" y="59" font-size="31" font-weight="700" fill="#152B49" text-anchor="start">Constructing a regular star</text>
-<text x="110" y="91" font-size="16" font-weight="400" fill="#385574" text-anchor="start">Place the compass at a star center O. Each diagram uses the same radius R, three sevenths of stripe width S.</text>
-<text x="1143" y="48" font-size="16" font-weight="700" fill="#152B49" text-anchor="end">51-STAR FLAG</text>
+<text x="110" y="59" font-size="31" font-weight="700" fill="#152B49" text-anchor="start">How to draw a five-pointed star</text>
+<text x="110" y="91" font-size="16" font-weight="400" fill="#385574" text-anchor="start">Draw a circle centered at O. Its diameter K is 0.0616 times the flag height H. Use the same radius R for every star.</text>
+<text x="1143" y="48" font-size="16" font-weight="700" fill="#152B49" text-anchor="end">51-STAR U.S. FLAG</text>
 <text x="1143" y="76" font-size="15" font-weight="400" fill="#385574" text-anchor="end">03  /  03</text>
 <line x1="45" y1="109" x2="1143" y2="109" stroke="#152B49" stroke-width="1.4"/>
 <circle cx="210" cy="303" r="128" fill="none" stroke="#728DA9" stroke-width="1.5"/>
@@ -209,14 +209,14 @@
 <text x="976" y="162" font-size="17" font-weight="600" fill="#152B49" text-anchor="middle">A</text>
 <text x="45" y="485" font-size="22" font-weight="700" fill="#B32134" text-anchor="start">1</text>
 <text x="73" y="485" font-size="20" font-weight="700" fill="#152B49" text-anchor="start">Find the chord</text>
-<text x="45" y="520" font-size="15" font-weight="400" fill="#385574" text-anchor="start">Mark the top A and rightmost point T.</text>
+<text x="45" y="520" font-size="15" font-weight="400" fill="#385574" text-anchor="start">Mark the top point A and rightmost point T.</text>
 <text x="45" y="545" font-size="15" font-weight="400" fill="#385574" text-anchor="start">Bisect OT at M. Draw an arc centered at M</text>
 <text x="45" y="570" font-size="15" font-weight="400" fill="#385574" text-anchor="start">with radius MA. It meets the diameter at P</text>
 <text x="45" y="595" font-size="15" font-weight="400" fill="#385574" text-anchor="start">to the left of O. Set the compass to AP.</text>
 <text x="427" y="485" font-size="22" font-weight="700" fill="#B32134" text-anchor="start">2</text>
 <text x="455" y="485" font-size="20" font-weight="700" fill="#152B49" text-anchor="start">Mark the five tips</text>
 <text x="427" y="520" font-size="15" font-weight="400" fill="#385574" text-anchor="start">Starting at A, step the chord AP around</text>
-<text x="427" y="545" font-size="15" font-weight="400" fill="#385574" text-anchor="start">the circle to mark B, C, D and E. Join</text>
+<text x="427" y="545" font-size="15" font-weight="400" fill="#385574" text-anchor="start">the circle to mark B, C, D, and E. Join</text>
 <text x="427" y="570" font-size="15" font-weight="400" fill="#385574" text-anchor="start">every other point in the order A, C, E, B,</text>
 <text x="427" y="595" font-size="15" font-weight="400" fill="#385574" text-anchor="start">D, A to form a pentagram.</text>
 <text x="809" y="485" font-size="22" font-weight="700" fill="#B32134" text-anchor="start">3</text>
@@ -226,13 +226,13 @@
 <text x="809" y="570" font-size="15" font-weight="400" fill="#385574" text-anchor="start">white, including its center. The dark fill</text>
 <text x="809" y="595" font-size="15" font-weight="400" fill="#385574" text-anchor="start">here makes the outline easier to read.</text>
 <line x1="45" y1="633" x2="1143" y2="633" stroke="#B5C5D5" stroke-width="1.2"/>
-<text x="45" y="674" font-size="19" font-weight="600" fill="#152B49" text-anchor="start">R = 3S / 7 = 30 / 7 mm</text>
+<text x="45" y="674" font-size="19" font-weight="600" fill="#152B49" text-anchor="start">R = K / 2 = 0.0308H</text>
 <text x="427" y="674" font-size="19" font-weight="600" fill="#152B49" text-anchor="start">r = R (3 − √5) / 2</text>
 <text x="809" y="674" font-size="19" font-weight="600" fill="#152B49" text-anchor="start">θ = k × 36°,   k = 0, …, 9</text>
 <text x="45" y="716" font-size="16" font-weight="400" fill="#385574" text-anchor="start">Work clockwise from the top. For even k use ρ = R. For odd k use ρ = r.</text>
 <text x="45" y="752" font-size="19" font-weight="600" fill="#152B49" text-anchor="start">Vertex    (x + ρ sin θ,  y − ρ cos θ)</text>
 <line x1="45" y1="779" x2="1143" y2="779" stroke="#B5C5D5" stroke-width="1.2"/>
-<text x="45" y="812" font-size="14" font-weight="400" fill="#385574" text-anchor="start">The radius is fitted to the design. AP gives the side of the regular pentagon. Its five tips are 72° apart.</text>
+<text x="45" y="812" font-size="14" font-weight="400" fill="#385574" text-anchor="start">The chord AP is one side of a regular pentagon. Adjacent tips of the star are 72° apart.</text>
 <text x="1143" y="812" font-size="14" font-weight="600" fill="#152B49" text-anchor="end">ousinnu   /   6 · 5 · 6</text>
 </g>
 </svg>

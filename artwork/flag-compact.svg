@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 259350 136500" width="2470" height="1300" role="img" aria-labelledby="title desc">
-<title id="title">51-star U.S. flag proposal</title>
+<title id="title">51-Star American Flag Design | The 6-5-6 Pattern</title>
 <desc id="desc">Nine columns of equal, upright stars. The sequence 6, 5, 6 repeats three times.</desc>
 <g id="stripes">
 <rect width="259350" height="136500" fill="#FFFFFF"/>
@@ -15,7 +15,7 @@
 <rect width="103740" height="73500" fill="#3B3B6D"/>
 </g>
 <defs>
-<polygon id="s" fill="white" points="0,-4500 1010.312947304,-1390.576474687 4279.754323328,-1390.576474687 1634.720688012,531.152949375 2645.033635316,3640.576474687 0,1718.847050625 -2645.033635316,3640.576474687 -1634.720688012,531.152949375 -4279.754323328,-1390.576474687 -1010.312947304,-1390.576474687"/>
+<polygon id="s" fill="white" points="0,-4204.2 943.901709568,-1299.169247751 3998.431805808,-1299.169247751 1527.26504812,496.238495502 2471.166757688,3401.269247751 0,1605.861504498 -2471.166757688,3401.269247751 -1527.26504812,496.238495502 -3998.431805808,-1299.169247751 -943.901709568,-1299.169247751"/>
 <g id="six">
 <use xlink:href="#s" y="6125"/>
 <use xlink:href="#s" y="18375"/>
