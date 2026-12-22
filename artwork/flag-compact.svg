@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 259350 136500" width="2470" height="1300" role="img" aria-labelledby="title desc">
+<title id="title">51-star U.S. flag proposal</title>
+<desc id="desc">Nine columns of equal, upright stars. The sequence 6, 5, 6 repeats three times.</desc>
+<g id="stripes">
+<rect width="259350" height="136500" fill="#FFFFFF"/>
+<rect id="red-1" y="0" width="259350" height="10500" fill="#B32134"/>
+<rect id="red-2" y="21000" width="259350" height="10500" fill="#B32134"/>
+<rect id="red-3" y="42000" width="259350" height="10500" fill="#B32134"/>
+<rect id="red-4" y="63000" width="259350" height="10500" fill="#B32134"/>
+<rect id="red-5" y="84000" width="259350" height="10500" fill="#B32134"/>
+<rect id="red-6" y="105000" width="259350" height="10500" fill="#B32134"/>
+<rect id="red-7" y="126000" width="259350" height="10500" fill="#B32134"/>
+</g>
+<g id="union">
+<rect width="103740" height="73500" fill="#3B3B6D"/>
+</g>
+<defs>
+<polygon id="s" fill="white" points="0,-4500 1010.312947304,-1390.576474687 4279.754323328,-1390.576474687 1634.720688012,531.152949375 2645.033635316,3640.576474687 0,1718.847050625 -2645.033635316,3640.576474687 -1634.720688012,531.152949375 -4279.754323328,-1390.576474687 -1010.312947304,-1390.576474687"/>
+<g id="six">
+<use xlink:href="#s" y="6125"/>
+<use xlink:href="#s" y="18375"/>
+<use xlink:href="#s" y="30625"/>
+<use xlink:href="#s" y="42875"/>
+<use xlink:href="#s" y="55125"/>
+<use xlink:href="#s" y="67375"/>
+</g>
+<g id="five">
+<use xlink:href="#s" y="12250"/>
+<use xlink:href="#s" y="24500"/>
+<use xlink:href="#s" y="36750"/>
+<use xlink:href="#s" y="49000"/>
+<use xlink:href="#s" y="61250"/>
+</g>
+<g id="seventeen">
+<use xlink:href="#six" x="10374"/>
+<use xlink:href="#five" x="20748"/>
+<use xlink:href="#six" x="31122"/>
+</g>
+</defs>
+<use xlink:href="#seventeen" x="0"/>
+<use xlink:href="#seventeen" x="31122"/>
+<use xlink:href="#seventeen" x="62244"/>
+</svg>
